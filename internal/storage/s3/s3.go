@@ -34,6 +34,7 @@ type Config struct {
 	IamRoleEndpoint  string
 	EndpointProto    string
 	EndpointInsecure bool
+	Region           string
 	RemotePath       string
 	BucketName       string
 	StorageClass     string
@@ -59,6 +60,7 @@ func NewStorageBackend(opts Config, logFunc storage.Log) (storage.Backend, error
 	options := minio.Options{
 		Creds:  creds,
 		Secure: opts.EndpointProto == "https",
+		Region: opts.Region,
 	}
 
 	transport, err := minio.DefaultTransport(true)

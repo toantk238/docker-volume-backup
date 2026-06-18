@@ -24,6 +24,7 @@ import (
 type Config struct {
 	AwsS3BucketName                      string          `split_words:"true"`
 	AwsS3Path                            string          `split_words:"true"`
+	AwsS3Region                          string          `split_words:"true"`
 	AwsEndpoint                          string          `split_words:"true" default:"s3.amazonaws.com"`
 	AwsEndpointProto                     string          `split_words:"true" default:"https"`
 	AwsEndpointInsecure                  bool            `split_words:"true"`
